@@ -38,7 +38,7 @@ const STEPS: Stage[] = [
     n: "04",
     title: "Installation",
     body: "Sized to the space and properly assembled, each piece is carefully aligned and securely installed while maintaining the aesthetics of sacred spaces. Attention is given to every finishing touch, ensuring a seamless, elegant and perfectly finished installation that meets the highest standards of quality, built to last.",
-    img: "/gallery/wooden-ceiling/all/00.webp",
+    img: "/craft/installation-ceiling.webp",
     alt: "Installed wooden ceiling framed by white marble pillars, viewed from below",
   },
 ];

@@ -97,6 +97,7 @@ const ROWS: Row[] = [
   [47, "108 Diva Aarti", "devotional", [], "The 108-lamp aarti stand."],
   [48, "Silver Kothi", "devotional", [], "Silver storage vessels."],
   [49, "Silver Frames", "devotional", [], "Silver photo and image frames."],
+  [51, "Brass Murti", "ceremonial", ["Brass"], "A seated Jain idol in polished brass, as shown in the catalogue."],
   // 50 was "Photo Frame" — removed at the client's instruction, no
   // photography. Order left vacant, as 19 and 32 are: `ratio` is
   // RATIOS[(order - 1) % 5], so renumbering would reshape the rows below.
@@ -118,7 +119,7 @@ function slugify(title: string): string {
  */
 const IMAGES: Record<string, string> = {
   "dhwajadand": "/products/dhwajadand.webp",
-  "kalash": "/gallery/kalash/all/00.webp",
+  "kalash": "/gallery/kalash/brochure/p15-01.webp",
   "pakshal-kalash": "/products/kalash.webp",
   "kumbh-kalash": "/gallery/kumbh-kalash/all/00.webp",
   "doors": "/products/doors.webp",
@@ -146,6 +147,7 @@ const IMAGES: Record<string, string> = {
   "vyaakhyan-kamal": "/products/vyaakhyan-kamal.webp",
   "kalpavruksh-naan": "/products/kalpavruksh-naan.webp",
   "wooden-carved-murti": "/products/wooden-carved-murti.webp",
+  "brass-murti": "/gallery/brass-murti/brochure/p85-00.webp",
   "silver-aarti-mangal-divo": "/products/silver-aarti-mangal-divo.webp",
   "108-diva-aarti": "/products/108-diva-aarti.webp",
   "silver-kothi": "/products/silver-kothi.webp",

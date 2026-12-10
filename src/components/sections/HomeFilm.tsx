@@ -42,9 +42,8 @@ import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
  *
  * Everything is a PURE FUNCTION of P written with gsap.set inside apply(P) — no
  * tweens, no captured start values, so scrubbing BACK restores the exact frame.
- * The scroll target eases toward the frame on its own rAF loop with the door's time
- * constant (TAU_MS), giving the whole film one weighty glide — Lenis' page lerp
- * (SmoothScrollProvider) feeds it an already-smooth scroll position. Dual pin:
+ * Both pins follow the current scroll position directly. Desktop wheel input is
+ * smoothed once by Lenis; touch tracks native scrolling. Dual pin:
  * GSAP pin on a mouse, native `position: sticky` on touch (Lenis keeps native
  * scroll, so sticky works — the dual path simply predates the smoother swap).
  * The header is withheld for the whole film via lib/cinema and returns only once
@@ -126,6 +125,7 @@ import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 //    The client asked for the master verbatim; if that judgement flips again,
 //    scripts/bake-door-film.sh and the reference photograph are both still here. --
 const FILM_DESKTOP = "/door/film.mp4"; // 1928x1072, all-intra, native master res
+const FILM_LAPTOP = "/door/film-1440.mp4";
 const FILM_MOBILE = "/door/film-960.mp4"; // 960w, all-intra
 // Below this CSS width the phone encode is used — it is the smaller download and
 // no phone paints anywhere near 1928 across.
@@ -142,15 +142,13 @@ const FILM_END = 0.68;
 // master's own act boundaries (doors stand open at 2.50s = frac 0.263; the walk-in
 // ends and the crane starts at 6.58s = frac 0.693 — both located by frame-matching
 // the master's frames into the decimated encode, match difference 0.57 / 0.48).
-// The fp (scroll) column carries the art direction and is unchanged from the cut
-// the client approved: the door swing gets the first 42% of the film's scroll —
-// the slow-mo payoff — then the walk-in lingers through the hall, then the crane
-// glides up and settles. Only the frame column follows this bake.
+// The first wheel gesture moves the camera immediately, then the longer walk-in and
+// ceiling shots have room to breathe.
 const PACE: ReadonlyArray<readonly [number, number]> = [
   [0.0, 0.0],
-  [0.16, 0.085], // the approach — SLOWEST beat, dwelling on the closed doors
-  [0.42, 0.263], // the swing itself in slow-mo (doors stand open at 2.50s)
-  [0.72, 0.693], // the lingering walk-in to the shrine (crane starts 6.58s)
+  [0.065, 0.085],
+  [0.26, 0.263], // doors fully open
+  [0.72, 0.693],
   [0.89, 0.902], // the crane lifts up the ceiling
   [1.0, 1.0], // ...and EASES to rest on the full ceiling — the brand's backdrop
 ];
@@ -257,7 +255,6 @@ const GLOBAL_BRAND_DONE = B.brandDone;
 
 const BLUR_PX = 5;
 const WASH_MAX = 0.42;
-const TAU_MS = 45; // brief film catch-up; Lenis already smooths page movement.
 
 const MASK_STYLE: React.CSSProperties = {
   WebkitMaskImage: "url(/brand/a-mark-white.png)",
@@ -429,7 +426,8 @@ export default function HomeFilm() {
     // Reduced motion never scrubs — the branch below lands on the static ceiling
     // poster instead — so it must never pay for the film either. Leaving `src` unset
     // is what keeps a 38MB all-intra download off that path entirely.
-    const src = window.innerWidth <= FILM_MOBILE_MAX_W ? FILM_MOBILE : FILM_DESKTOP;
+    const width = window.innerWidth;
+    const src = width <= FILM_MOBILE_MAX_W ? FILM_MOBILE : width <= 1536 ? FILM_LAPTOP : FILM_DESKTOP;
     if (!reducedMotion && video.getAttribute("src") !== src) {
       video.src = src;
       video.load();
@@ -463,19 +461,20 @@ export default function HomeFilm() {
     // time, issue one seek at a time, and re-issue on `seeked` if the target moved
     // while we waited. Seeks never queue, and the film always converges on where the
     // scroll actually is rather than trailing through stale positions.
-    let wantT = 0;
+    let wantedFraction = 0;
     let seeking = false;
-    const EPS = 1 / 60; // half a frame at 30fps — closer than this is already correct
+    const FPS = 24; // All three encodes contain the same independently seekable frames.
     const onSeeked = () => {
       seeking = false;
       if (disposed) return;
-      if (Math.abs(wantT - video.currentTime) > EPS) seek();
+      seek();
     };
     video.addEventListener("seeked", onSeeked);
     const seek = () => {
       if (disposed || seeking || !duration) return;
-      const t = Math.min(duration - EPS, Math.max(0, wantT));
-      if (Math.abs(video.currentTime - t) <= EPS) return;
+      const lastFrame = Math.max(0, Math.round(duration * FPS) - 1);
+      const t = Math.round(wantedFraction * lastFrame) / FPS;
+      if (Math.abs(video.currentTime - t) < 0.5 / FPS) return;
       seeking = true;
       try {
         video.currentTime = t;
@@ -485,7 +484,7 @@ export default function HomeFilm() {
     };
     /** Called from apply() with the film fraction PACE produced. */
     const scrubTo = (frac: number) => {
-      wantT = gsap.utils.clamp(0, 1, frac) * duration;
+      wantedFraction = gsap.utils.clamp(0, 1, frac);
       seek();
     };
 
@@ -526,7 +525,10 @@ export default function HomeFilm() {
       holdHeader("film", true);
       let held = true;
 
+      let previousProgress = -1;
       const apply = (P: number) => {
+        const previous = previousProgress;
+        previousProgress = P;
         // ---------------- THE FILM (fp) ----------------
         // one continuous scrub: the approach → doors open → walk into the sanctum
         // hall → crane up to the carved ceiling. paceMap lingers on the door-swing
@@ -536,7 +538,7 @@ export default function HomeFilm() {
         scrubTo(paceMap(fp)); // PACE emits a fraction of the film; see scrubTo
 
         // Soft dissolve for the door scroll capsule: expands, floats up, and fades out softly
-        const dcueDissolve = smooth(seg(fp, 0.05, 0.16));
+        const dcueDissolve = easeOut(seg(fp, 0, 0.16));
         if (dcueEl) {
           const dcueOpacity = Math.max(0, 1 - dcueDissolve);
           gsap.set(dcueEl, {
@@ -573,9 +575,13 @@ export default function HomeFilm() {
           });
         }
 
+        // The interior overlays are static throughout the approach. Initialise them
+        // once and restore them when scrolling back across the entrance.
+        if (fp >= 0.26) fireDoorsOpen();
+        if (previous >= 0 && previous < B.veilIn && P < B.veilIn) return;
+
         // Edge vignette fades off as the white/cream ground closes, preventing dark edge artifacts
         if (dvignetteEl) gsap.set(dvignetteEl, { opacity: 0.52 * videoOpacity });
-        if (fp >= 0.34) fireDoorsOpen();
 
         // the warm veil eases in as we walk inside — legibility for the "1968"
         // line, fuller for the brand on the ceiling, then lifts again for works
@@ -676,6 +682,7 @@ export default function HomeFilm() {
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        previousProgress = -1;
         // The sticky site header reserves a `--pm-bar-bottom` (65px) flow slot at
         // the top of the body. For the whole film the header is lifted away
         // (html.pm-intro), but its slot REMAINS — leaving a cream strip of body
@@ -690,35 +697,10 @@ export default function HomeFilm() {
         // this — Tailwind v4's Lightning CSS silently drops it.
         gsap.set(rootEl, { marginTop: "calc(-1 * var(--pm-bar-bottom))" });
 
-        // one glide loop — renderedP eases toward targetP, one weighty slow-mo
-        let targetP = 0;
-        let renderedP = 0;
-        let looping = false;
-        let rafId = 0;
-        let lastT = 0;
-        const tickLerp = (now: number) => {
-          if (disposed) return;
-          const dt = lastT ? Math.min(now - lastT, 50) : 1000 / 60;
-          lastT = now;
-          // the glide only ticks while the film is moving — mark that, so ambient
-          // dust pauses during the scrub and resumes the moment it settles.
-          scrollActive.current = now;
-          const d = targetP - renderedP;
-          if (Math.abs(d) < 0.00015) {
-            renderedP = targetP;
-            apply(renderedP);
-            looping = false;
-            lastT = 0;
-            return;
-          }
-          renderedP += d * (1 - Math.exp(-dt / TAU_MS));
-          apply(renderedP);
-          rafId = requestAnimationFrame(tickLerp);
-        };
-        const kick = () => {
-          if (looping || disposed) return;
-          looping = true;
-          rafId = requestAnimationFrame(tickLerp);
+        const renderScroll = (progress: number) => {
+          if (progress === previousProgress) return;
+          scrollActive.current = performance.now();
+          apply(progress);
         };
 
         const nativeScroll = !window.matchMedia("(pointer: fine)").matches;
@@ -730,8 +712,7 @@ export default function HomeFilm() {
           gsap.set(stageEl, { position: "sticky", top: 0 });
           let spanPx = Math.max(1, rootEl.offsetHeight - stageEl.offsetHeight);
           onNativeScroll = () => {
-            targetP = gsap.utils.clamp(0, 1, -rootEl.getBoundingClientRect().top / spanPx);
-            kick();
+            renderScroll(gsap.utils.clamp(0, 1, -rootEl.getBoundingClientRect().top / spanPx));
           };
           window.addEventListener("scroll", onNativeScroll, { passive: true });
           let lastW = window.innerWidth;
@@ -743,8 +724,6 @@ export default function HomeFilm() {
           };
           window.addEventListener("resize", onNativeResize, { passive: true });
           onNativeScroll();
-          renderedP = targetP;
-          apply(renderedP);
         } else {
           st = ScrollTrigger.create({
             trigger: rootEl,
@@ -754,21 +733,16 @@ export default function HomeFilm() {
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate(self) {
-              // Lenis already eases desktop scroll; a second lerp adds latency.
-              scrollActive.current = performance.now();
-              targetP = renderedP = self.progress;
-              apply(renderedP);
+              renderScroll(self.progress);
             },
             onRefresh(self) {
-              targetP = renderedP = self.progress;
-              apply(renderedP);
+              apply(self.progress);
             },
           });
-          apply(0);
+          apply(st.progress);
         }
 
         return () => {
-          cancelAnimationFrame(rafId);
           holdHeader("film", false);
           st?.kill();
           if (onNativeScroll) window.removeEventListener("scroll", onNativeScroll);
@@ -797,7 +771,7 @@ export default function HomeFilm() {
     <section
       ref={root}
       // Keep the complete film sequence with less scroll travel between beats.
-      className="hf relative bg-cream h-[650svh] md:h-[750svh] lg:h-[850svh]"
+      className="hf relative bg-cream h-[430svh] md:h-[500svh] lg:h-[550svh]"
     >
       {/* 100lvh, NOT 100svh. On a phone the page loads with the URL bar showing
           (viewport == svh) but the bar RETRACTS the moment you scroll — which is
@@ -871,7 +845,7 @@ export default function HomeFilm() {
         <div
           className="hf-dcue pointer-events-none absolute inset-x-0 bottom-0 z-[25] flex flex-col items-center justify-end pb-8 sm:pb-10 pt-24 gap-3"
           style={{
-            bottom: 0,
+            bottom: "calc(100% - 100svh)",
             paddingBottom: "max(2rem, env(safe-area-inset-bottom, 2rem))",
             background:
               "linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.42) 50%, rgba(0,0,0,0.15) 75%, rgba(0,0,0,0) 100%)",
@@ -884,7 +858,7 @@ export default function HomeFilm() {
                 "0 2px 8px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.8)",
             }}
           >
-            Scroll to open
+            Scroll down to open the doors
           </span>
           <span
             className="block h-7 w-px"

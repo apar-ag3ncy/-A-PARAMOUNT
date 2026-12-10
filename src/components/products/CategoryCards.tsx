@@ -1,10 +1,5 @@
-"use client";
-
-import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import ArchMark from "@/components/ui/ArchMark";
 import OrnamentDivider from "@/components/ui/OrnamentDivider";
 import TiltCard from "@/components/animations/TiltCard";
@@ -42,6 +37,9 @@ export interface PieceCard {
   finishes: number;
 }
 
+// The grid caps at 80rem and has two, three or four columns.
+const pieceSizes = "(min-width: 80rem) min(19.25rem, calc((100vw - 6rem) / 4)), (min-width: 64rem) calc((100vw - 5rem) / 3), (min-width: 40rem) calc((100vw - 4rem) / 2), calc((100vw - 3.75rem) / 2)";
+
 export default function CategoryCards({
   items,
   familySlug,
@@ -49,40 +47,7 @@ export default function CategoryCards({
   items: PieceCard[];
   familySlug: string;
 }) {
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  useIsomorphicLayoutEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const cards = gsap.utils.toArray<HTMLElement>("[data-piece]", root);
-        if (!cards.length) return;
-        // Batched so a long family (18 pieces) reveals row by row as it is
-        // reached, instead of the whole grid firing off one trigger at the top.
-        gsap.set(cards, { yPercent: 6, opacity: 0 });
-        const bt = ScrollTrigger.batch(cards, {
-          start: "top 88%",
-          once: true,
-          onEnter: (batch) =>
-            gsap.to(batch, {
-              yPercent: 0,
-              opacity: 1,
-              duration: 0.85,
-              ease: "power3.out",
-              stagger: 0.07,
-              overwrite: true,
-            }),
-        });
-        return () => {
-          bt.forEach((t) => t.kill());
-          gsap.set(cards, { clearProps: "all" });
-        };
-      });
-    }, root);
-    return () => ctx.revert();
-  }, [items.length]);
+  const firstPhoto = items.findIndex((piece) => piece.photo || piece.studio);
 
   return (
     // FLEX-WRAP, not a grid, so a PARTIAL LAST ROW CENTRES. A grid pins every
@@ -95,17 +60,13 @@ export default function CategoryCards({
     //
     // This is how the family grid behaved before (the old CategoryGrid used the
     // same flex-wrap + justify-center); it was lost when these cards replaced it.
-    <div
-      ref={rootRef}
-      className="flex flex-wrap justify-center gap-3 sm:gap-4"
-    >
+    <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
       {items.map((p, i) => {
         const hasPhoto = Boolean(p.photo);
-        const hasStudio = !hasPhoto && Boolean(p.studio);
+        const src = p.photo || p.studio;
         return (
           <div
             key={p.slug}
-            data-piece
             // 2 per row, then 3 at lg and 4 at xl — the grid's own breakpoints,
             // restated as widths because flex items have no column track.
             className="group/card w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)] xl:w-[calc((100%-3rem)/4)]"
@@ -139,23 +100,18 @@ export default function CategoryCards({
                       ][i % 3],
                 }}
               >
-                {hasPhoto ? (
+                {src ? (
                   <Image
-                    src={p.photo as string}
+                    src={src}
                     alt=""
                     fill
-                    sizes="(min-width:1280px) 22vw, (min-width:1024px) 30vw, 46vw"
-                    className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.07]"
-                  />
-                ) : hasStudio ? (
-                  <Image
-                    src={p.studio as string}
-                    alt=""
-                    fill
-                    sizes="(min-width:1280px) 22vw, (min-width:1024px) 30vw, 46vw"
-                    // CONTAIN + padding: the cut-out is never sliced, and it sits
-                    // clear of the label at the bottom.
-                    className="object-contain p-6 pb-16 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.05]"
+                    sizes={pieceSizes}
+                    quality={68}
+                    loading={i === firstPhoto ? "eager" : "lazy"}
+                    fetchPriority={i === firstPhoto ? "high" : undefined}
+                    className={hasPhoto
+                      ? "object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.07]"
+                      : "object-contain p-6 pb-16 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.05]"}
                   />
                 ) : (
                   <div className="grid h-full place-items-center pb-10">

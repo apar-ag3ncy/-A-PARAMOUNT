@@ -41,12 +41,14 @@ export default async function CategoryPage({
   // is passed under its own key and the card contains it instead. Only 30 of the
   // 50 pieces have gallery photography, so both paths are live on every family.
   const items: PieceCard[] = products.map((p) => {
-    const photo = galleryFor(p.slug)?.groups.flatMap((g) => g.images)[0]?.src;
+    const cover = galleryFor(p.slug)?.groups.flatMap((g) => g.images)[0]?.src;
+    // A gallery can lead with a catalogue cut-out (e.g. Pakshal Kalash).
+    const photo = cover?.startsWith("/products/") ? undefined : cover;
     return {
       slug: p.slug,
       title: p.title,
       photo,
-      studio: photo ? undefined : (p.image ?? undefined),
+      studio: photo ? undefined : (cover ?? p.image ?? undefined),
       finishes: p.variants.length,
     };
   });

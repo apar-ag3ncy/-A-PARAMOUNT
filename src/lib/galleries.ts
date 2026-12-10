@@ -2,6 +2,8 @@
 // Per-product photo galleries + material groups from the client assets.
 // Later additions merged in by scripts/import-new-assets.py (additive;
 // see that file for why the full rebuild is unsafe against this drop).
+// Main-design duplicate decisions: docs/gallery-design-duplicates.json.
+// Preserve this curation when importing more photos.
 
 export interface GalleryImage {
   src: string;
@@ -16,6 +18,8 @@ export interface GalleryGroup {
 }
 export interface ProductGallery {
   groups: GalleryGroup[];
+  /** Extra views without a brochure-confirmed finish, shown only in the full gallery. */
+  additionalImages?: GalleryImage[];
   count: number;
 }
 
@@ -101,11 +105,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1254
           },
           {
-            "src": "/gallery/14-swapna-and-parna/diamond/02.webp",
-            "w": 1254,
-            "h": 1254
-          },
-          {
             "src": "/gallery/14-swapna-and-parna/diamond/03.webp",
             "w": 1254,
             "h": 1254
@@ -122,11 +121,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
           },
           {
             "src": "/gallery/14-swapna-and-parna/diamond/06.webp",
-            "w": 1600,
-            "h": 1600
-          },
-          {
-            "src": "/gallery/14-swapna-and-parna/diamond/07.webp",
             "w": 1600,
             "h": 1600
           },
@@ -169,6 +163,11 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "src": "/gallery/14-swapna-and-parna/diamond/15.webp",
             "w": 1600,
             "h": 1600
+          },
+          {
+            "src": "/gallery/14-swapna-and-parna/brochure/p40-12.webp",
+            "w": 1600,
+            "h": 1600
           }
         ]
       },
@@ -179,11 +178,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
         "images": [
           {
             "src": "/gallery/14-swapna-and-parna/minakari/00.webp",
-            "w": 1086,
-            "h": 1448
-          },
-          {
-            "src": "/gallery/14-swapna-and-parna/minakari/01.webp",
             "w": 1086,
             "h": 1448
           },
@@ -213,11 +207,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1600
           },
           {
-            "src": "/gallery/14-swapna-and-parna/minakari/07.webp",
-            "w": 1600,
-            "h": 1600
-          },
-          {
             "src": "/gallery/14-swapna-and-parna/minakari/08.webp",
             "w": 1600,
             "h": 1600
@@ -243,16 +232,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1600
           },
           {
-            "src": "/gallery/14-swapna-and-parna/minakari/13.webp",
-            "w": 1600,
-            "h": 1600
-          },
-          {
-            "src": "/gallery/14-swapna-and-parna/minakari/14.webp",
-            "w": 1600,
-            "h": 1600
-          },
-          {
             "src": "/gallery/14-swapna-and-parna/minakari/15.webp",
             "w": 1600,
             "h": 1600
@@ -266,6 +245,11 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "src": "/gallery/14-swapna-and-parna/minakari/17.webp",
             "w": 1600,
             "h": 1600
+          },
+          {
+            "src": "/gallery/14-swapna-and-parna/brochure/p41-11.webp",
+            "w": 1600,
+            "h": 1600
           }
         ]
       },
@@ -275,59 +259,69 @@ export const GALLERIES: Record<string, ProductGallery> = {
         "icon": "polish",
         "images": [
           {
-            "src": "/gallery/14-swapna-and-parna/polish/00.webp",
-            "w": 1280,
-            "h": 956
+            "src": "/gallery/14-swapna-and-parna/brochure/p42-17.webp",
+            "w": 1600,
+            "h": 1600
           },
           {
-            "src": "/gallery/14-swapna-and-parna/polish/01.webp",
-            "w": 1280,
-            "h": 956
+            "src": "/gallery/14-swapna-and-parna/brochure/p42-09.webp",
+            "w": 1600,
+            "h": 1600
           },
           {
-            "src": "/gallery/14-swapna-and-parna/polish/02.webp",
-            "w": 1280,
-            "h": 956
+            "src": "/gallery/14-swapna-and-parna/brochure/p42-10.webp",
+            "w": 1600,
+            "h": 1600
           },
           {
-            "src": "/gallery/14-swapna-and-parna/polish/03.webp",
-            "w": 1280,
-            "h": 956
+            "src": "/gallery/14-swapna-and-parna/brochure/p42-11.webp",
+            "w": 1600,
+            "h": 1600
           },
           {
-            "src": "/gallery/14-swapna-and-parna/polish/04.webp",
-            "w": 1280,
-            "h": 956
+            "src": "/gallery/14-swapna-and-parna/brochure/p42-03.webp",
+            "w": 1600,
+            "h": 1600
           },
           {
-            "src": "/gallery/14-swapna-and-parna/polish/05.webp",
-            "w": 1280,
-            "h": 956
+            "src": "/gallery/14-swapna-and-parna/brochure/p42-04.webp",
+            "w": 1600,
+            "h": 1600
           },
           {
-            "src": "/gallery/14-swapna-and-parna/polish/06.webp",
-            "w": 1280,
-            "h": 956
+            "src": "/gallery/14-swapna-and-parna/brochure/p42-05.webp",
+            "w": 1600,
+            "h": 1600
           },
           {
-            "src": "/gallery/14-swapna-and-parna/polish/07.webp",
-            "w": 1280,
-            "h": 956
+            "src": "/gallery/14-swapna-and-parna/brochure/p42-06.webp",
+            "w": 1600,
+            "h": 1600
           },
           {
-            "src": "/gallery/14-swapna-and-parna/polish/08.webp",
-            "w": 1280,
-            "h": 956
+            "src": "/gallery/14-swapna-and-parna/brochure/p42-07.webp",
+            "w": 1600,
+            "h": 1600
           },
           {
-            "src": "/gallery/14-swapna-and-parna/polish/09.webp",
-            "w": 1280,
-            "h": 956
+            "src": "/gallery/14-swapna-and-parna/brochure/p42-08.webp",
+            "w": 1600,
+            "h": 1600
           },
           {
-            "src": "/gallery/14-swapna-and-parna/polish/10.webp",
-            "w": 1280,
-            "h": 956
+            "src": "/gallery/14-swapna-and-parna/brochure/p42-12.webp",
+            "w": 1600,
+            "h": 1600
+          },
+          {
+            "src": "/gallery/14-swapna-and-parna/brochure/p42-13.webp",
+            "w": 1600,
+            "h": 1600
+          },
+          {
+            "src": "/gallery/14-swapna-and-parna/brochure/p42-14.webp",
+            "w": 1600,
+            "h": 1600
           },
           {
             "src": "/gallery/14-swapna-and-parna/polish/11.webp",
@@ -335,29 +329,14 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 956
           },
           {
-            "src": "/gallery/14-swapna-and-parna/polish/12.webp",
+            "src": "/gallery/14-swapna-and-parna/brochure/p42-16.webp",
             "w": 1600,
-            "h": 1195
-          },
-          {
-            "src": "/gallery/14-swapna-and-parna/polish/13.webp",
-            "w": 1600,
-            "h": 1195
-          },
-          {
-            "src": "/gallery/14-swapna-and-parna/polish/14.webp",
-            "w": 1600,
-            "h": 1195
-          },
-          {
-            "src": "/gallery/14-swapna-and-parna/polish/15.webp",
-            "w": 1600,
-            "h": 1195
+            "h": 1600
           }
         ]
       }
     ],
-    "count": 50
+    "count": 45
   },
   "aluminium-platform-railing-and-ladder": {
     "groups": [
@@ -402,14 +381,14 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1086
           },
           {
-            "src": "/gallery/aluminium-platform-railing-and-ladder/all/07.webp",
+            "src": "/gallery/aluminium-platform-railing-and-ladder/all/08.webp",
             "w": 1448,
             "h": 1086
           },
           {
-            "src": "/gallery/aluminium-platform-railing-and-ladder/all/08.webp",
-            "w": 1448,
-            "h": 1086
+            "src": "/gallery/aluminium-platform-railing-and-ladder/brochure/p64-00.webp",
+            "w": 1600,
+            "h": 1195
           }
         ]
       }
@@ -450,11 +429,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
           },
           {
             "src": "/gallery/angi-mugat/all/05.webp",
-            "w": 1600,
-            "h": 1600
-          },
-          {
-            "src": "/gallery/angi-mugat/all/06.webp",
             "w": 1600,
             "h": 1600
           },
@@ -501,7 +475,7 @@ export const GALLERIES: Record<string, ProductGallery> = {
         ]
       }
     ],
-    "count": 15
+    "count": 14
   },
   "ashtamangal": {
     "groups": [
@@ -549,16 +523,11 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "src": "/gallery/ashtamangal/all/07.webp",
             "w": 1600,
             "h": 1600
-          },
-          {
-            "src": "/gallery/ashtamangal/all/08.webp",
-            "w": 1600,
-            "h": 1600
           }
         ]
       }
     ],
-    "count": 9
+    "count": 8
   },
   "ashtaprakari-puja-bajot": {
     "groups": [
@@ -716,7 +685,7 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1600
           },
           {
-            "src": "/gallery/bhandar/patra/07.webp",
+            "src": "/gallery/bhandar/patra/14.webp",
             "w": 1600,
             "h": 1600
           },
@@ -751,19 +720,51 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1600
           },
           {
-            "src": "/gallery/bhandar/patra/14.webp",
-            "w": 1600,
-            "h": 1600
-          },
-          {
             "src": "/gallery/bhandar/patra/15.webp",
             "w": 1600,
             "h": 1600
           }
         ]
+      },
+      {
+        "material": "wooden",
+        "label": "Wooden",
+        "icon": "wooden",
+        "images": [
+          {
+            "src": "/gallery/bhandar/brochure/p25-05.webp",
+            "w": 1600,
+            "h": 893
+          },
+          {
+            "src": "/gallery/bhandar/brochure/p25-06.webp",
+            "w": 1600,
+            "h": 893
+          },
+          {
+            "src": "/gallery/bhandar/brochure/p25-07.webp",
+            "w": 1600,
+            "h": 893
+          },
+          {
+            "src": "/gallery/bhandar/brochure/p25-08.webp",
+            "w": 1600,
+            "h": 893
+          },
+          {
+            "src": "/gallery/bhandar/brochure/p25-09.webp",
+            "w": 1600,
+            "h": 893
+          },
+          {
+            "src": "/gallery/bhandar/brochure/p26-03.webp",
+            "w": 1600,
+            "h": 959
+          }
+        ]
       }
     ],
-    "count": 24
+    "count": 29
   },
   "brass-bell": {
     "groups": [
@@ -791,26 +792,11 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "src": "/gallery/brass-bell/all/03.webp",
             "w": 1448,
             "h": 1086
-          },
-          {
-            "src": "/gallery/brass-bell/all/04.webp",
-            "w": 1448,
-            "h": 1086
-          },
-          {
-            "src": "/gallery/brass-bell/all/05.webp",
-            "w": 1448,
-            "h": 1086
-          },
-          {
-            "src": "/gallery/brass-bell/all/06.webp",
-            "w": 1448,
-            "h": 1086
           }
         ]
       }
     ],
-    "count": 7
+    "count": 4
   },
   "brass-bracket-and-chain": {
     "groups": [
@@ -828,16 +814,11 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "src": "/gallery/brass-bracket-and-chain/all/01.webp",
             "w": 1448,
             "h": 1086
-          },
-          {
-            "src": "/gallery/brass-bracket-and-chain/all/02.webp",
-            "w": 1448,
-            "h": 1086
           }
         ]
       }
     ],
-    "count": 3
+    "count": 2
   },
   "brass-gate": {
     "groups": [
@@ -867,11 +848,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1600
           },
           {
-            "src": "/gallery/brass-gate/all/04.webp",
-            "w": 900,
-            "h": 1600
-          },
-          {
             "src": "/gallery/brass-gate/all/05.webp",
             "w": 1448,
             "h": 1086
@@ -884,7 +860,7 @@ export const GALLERIES: Record<string, ProductGallery> = {
         ]
       }
     ],
-    "count": 7
+    "count": 6
   },
   "brass-grill-jali": {
     "groups": [
@@ -914,16 +890,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1600
           },
           {
-            "src": "/gallery/brass-grill-jali/all/04.webp",
-            "w": 900,
-            "h": 1600
-          },
-          {
-            "src": "/gallery/brass-grill-jali/all/05.webp",
-            "w": 900,
-            "h": 1600
-          },
-          {
             "src": "/gallery/brass-grill-jali/all/06.webp",
             "w": 900,
             "h": 1600
@@ -939,14 +905,14 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1084
           },
           {
-            "src": "/gallery/brass-grill-jali/all/09.webp",
-            "w": 1200,
+            "src": "/gallery/brass-grill-jali/brochure/p57-01.webp",
+            "w": 893,
             "h": 1600
           }
         ]
       }
     ],
-    "count": 10
+    "count": 8
   },
   "brass-tijori": {
     "groups": [
@@ -959,11 +925,21 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "src": "/gallery/brass-tijori/all/00.webp",
             "w": 900,
             "h": 1600
+          },
+          {
+            "src": "/gallery/brass-tijori/brochure/p46-01.webp",
+            "w": 1600,
+            "h": 1195
+          },
+          {
+            "src": "/gallery/brass-tijori/brochure/p46-02.webp",
+            "w": 1600,
+            "h": 1195
           }
         ]
       }
     ],
-    "count": 1
+    "count": 3
   },
   "chattar": {
     "groups": [
@@ -1001,11 +977,16 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "src": "/gallery/chattar/all/05.webp",
             "w": 1600,
             "h": 1195
+          },
+          {
+            "src": "/gallery/chattar/brochure/p45-01.webp",
+            "w": 1600,
+            "h": 1195
           }
         ]
       }
     ],
-    "count": 6
+    "count": 7
   },
   "cloth-dhaja": {
     "groups": [
@@ -1033,11 +1014,21 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "src": "/gallery/cloth-dhaja/all/03.webp",
             "w": 1600,
             "h": 1200
+          },
+          {
+            "src": "/gallery/cloth-dhaja/brochure/p83-00.webp",
+            "w": 1600,
+            "h": 1073
+          },
+          {
+            "src": "/gallery/cloth-dhaja/brochure/p84-05.webp",
+            "w": 1600,
+            "h": 1200
           }
         ]
       }
     ],
-    "count": 4
+    "count": 6
   },
   "deri-window-and-door": {
     "groups": [
@@ -1046,11 +1037,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
         "label": "All",
         "icon": null,
         "images": [
-          {
-            "src": "/gallery/deri-window-and-door/all/00.webp",
-            "w": 1086,
-            "h": 1449
-          },
           {
             "src": "/gallery/deri-window-and-door/all/01.webp",
             "w": 1402,
@@ -1074,7 +1060,7 @@ export const GALLERIES: Record<string, ProductGallery> = {
         ]
       }
     ],
-    "count": 5
+    "count": 4
   },
   "dhwajadand": {
     "groups": [
@@ -1092,11 +1078,36 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "src": "/gallery/dhwajadand/all/01.webp",
             "w": 1195,
             "h": 1600
+          },
+          {
+            "src": "/gallery/dhwajadand/brochure/p13-00.webp",
+            "w": 893,
+            "h": 1600
+          },
+          {
+            "src": "/gallery/dhwajadand/brochure/p13-02.webp",
+            "w": 893,
+            "h": 1600
+          },
+          {
+            "src": "/gallery/dhwajadand/brochure/p14-01.webp",
+            "w": 1600,
+            "h": 1600
+          },
+          {
+            "src": "/gallery/dhwajadand/brochure/p14-02.webp",
+            "w": 893,
+            "h": 1600
+          },
+          {
+            "src": "/gallery/dhwajadand/brochure/p14-03.webp",
+            "w": 1600,
+            "h": 1600
           }
         ]
       }
     ],
-    "count": 2
+    "count": 7
   },
   "divistand": {
     "groups": [
@@ -1163,7 +1174,7 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1086
           },
           {
-            "src": "/gallery/door-step/all/03.webp",
+            "src": "/gallery/door-step/brochure/p55-07.webp",
             "w": 1600,
             "h": 1195
           }
@@ -1175,26 +1186,24 @@ export const GALLERIES: Record<string, ProductGallery> = {
   "doors": {
     "groups": [
       {
-        "material": "carved-temple-door",
-        "label": "Carved Temple Door",
-        "icon": "inlay",
+        "material": "normal-carving",
+        "label": "Normal Carving",
+        "icon": "wooden",
         "images": [
           {
-            "src": "/gallery/doors/carved-temple-door/00.webp",
-            "w": 1024,
-            "h": 1024
-          }
-        ]
-      },
-      {
-        "material": "brass-emboss",
-        "label": "Brass Emboss",
-        "icon": "inlay",
-        "images": [
+            "src": "/gallery/doors/normal-carving/00.webp",
+            "w": 1600,
+            "h": 1195
+          },
           {
-            "src": "/gallery/doors/brass-emboss/00.webp",
-            "w": 1195,
-            "h": 1600
+            "src": "/gallery/doors/normal-carving/01.webp",
+            "w": 1600,
+            "h": 1195
+          },
+          {
+            "src": "/gallery/doors/normal-carving/02.webp",
+            "w": 1600,
+            "h": 1195
           }
         ]
       },
@@ -1226,18 +1235,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
         ]
       },
       {
-        "material": "diamond-door",
-        "label": "Diamond",
-        "icon": "diamond",
-        "images": [
-          {
-            "src": "/gallery/doors/diamond-door/01.webp",
-            "w": 893,
-            "h": 1600
-          }
-        ]
-      },
-      {
         "material": "extra-deep-carving",
         "label": "Extra Deep Carving",
         "icon": "wooden",
@@ -1250,58 +1247,77 @@ export const GALLERIES: Record<string, ProductGallery> = {
         ]
       },
       {
-        "material": "inlay-emboss-jaali",
-        "label": "Inlay Emboss Jaali",
-        "icon": "inlay",
+        "material": "silver",
+        "label": "Silver",
+        "icon": "silver",
         "images": [
           {
-            "src": "/gallery/doors/inlay-emboss-jaali/00.webp",
-            "w": 1600,
-            "h": 1195
+            "src": "/gallery/doors/silver-door/02.webp",
+            "w": 893,
+            "h": 1600
           },
           {
-            "src": "/gallery/doors/inlay-emboss-jaali/01.webp",
-            "w": 1600,
-            "h": 1195
+            "src": "/gallery/doors/silver-door/00.webp",
+            "w": 893,
+            "h": 1600
           },
           {
-            "src": "/gallery/doors/inlay-emboss-jaali/02.webp",
-            "w": 1600,
-            "h": 1195
-          },
+            "src": "/gallery/doors/silver-door/01.webp",
+            "w": 893,
+            "h": 1600
+          }
+        ]
+      },
+      {
+        "material": "german-silver",
+        "label": "German Silver",
+        "icon": "silver",
+        "images": [
           {
-            "src": "/gallery/doors/inlay-emboss-jaali/03.webp",
+            "src": "/gallery/doors/patra-doors/05.webp",
             "w": 1600,
             "h": 1195
           }
         ]
       },
       {
-        "material": "normal-carving",
-        "label": "Normal Carving",
-        "icon": "wooden",
+        "material": "brass",
+        "label": "Brass",
+        "icon": "brass",
         "images": [
           {
-            "src": "/gallery/doors/normal-carving/00.webp",
+            "src": "/gallery/doors/patra-doors/06.webp",
             "w": 1600,
             "h": 1195
           },
           {
-            "src": "/gallery/doors/normal-carving/01.webp",
-            "w": 1600,
-            "h": 1195
-          },
-          {
-            "src": "/gallery/doors/normal-carving/02.webp",
+            "src": "/gallery/doors/patra-doors/03.webp",
             "w": 1600,
             "h": 1195
           }
         ]
       },
       {
-        "material": "patra-doors",
-        "label": "Patra (Metal-clad)",
-        "icon": null,
+        "material": "german-silver-brass",
+        "label": "German Silver + Brass",
+        "icon": "brass-germansilver",
+        "images": [
+          {
+            "src": "/gallery/doors/patra-doors/02.webp",
+            "w": 1600,
+            "h": 1195
+          },
+          {
+            "src": "/gallery/doors/patra-doors/04.webp",
+            "w": 1600,
+            "h": 1195
+          }
+        ]
+      },
+      {
+        "material": "copper-brass",
+        "label": "Copper + Brass",
+        "icon": "copper-brass",
         "images": [
           {
             "src": "/gallery/doors/patra-doors/00.webp",
@@ -1314,36 +1330,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1195
           },
           {
-            "src": "/gallery/doors/patra-doors/02.webp",
-            "w": 1600,
-            "h": 1195
-          },
-          {
-            "src": "/gallery/doors/patra-doors/03.webp",
-            "w": 1600,
-            "h": 1195
-          },
-          {
-            "src": "/gallery/doors/patra-doors/04.webp",
-            "w": 1600,
-            "h": 1195
-          },
-          {
-            "src": "/gallery/doors/patra-doors/05.webp",
-            "w": 1600,
-            "h": 1195
-          },
-          {
-            "src": "/gallery/doors/patra-doors/06.webp",
-            "w": 1600,
-            "h": 1195
-          },
-          {
-            "src": "/gallery/doors/patra-doors/07.webp",
-            "w": 1600,
-            "h": 1195
-          },
-          {
             "src": "/gallery/doors/patra-doors/08.webp",
             "w": 1195,
             "h": 1600
@@ -1351,29 +1337,70 @@ export const GALLERIES: Record<string, ProductGallery> = {
         ]
       },
       {
-        "material": "silver-door",
-        "label": "Silver",
-        "icon": "silver",
+        "material": "inlay-embossed",
+        "label": "Inlay / Embossed",
+        "icon": "inlay",
         "images": [
           {
-            "src": "/gallery/doors/silver-door/00.webp",
-            "w": 893,
-            "h": 1600
+            "src": "/gallery/doors/inlay-emboss-jaali/03.webp",
+            "w": 1600,
+            "h": 1195
           },
           {
-            "src": "/gallery/doors/silver-door/01.webp",
-            "w": 893,
-            "h": 1600
+            "src": "/gallery/doors/inlay-emboss-jaali/02.webp",
+            "w": 1600,
+            "h": 1195
           },
           {
-            "src": "/gallery/doors/silver-door/02.webp",
+            "src": "/gallery/doors/inlay-emboss-jaali/00.webp",
+            "w": 1600,
+            "h": 1195
+          },
+          {
+            "src": "/gallery/doors/inlay-emboss-jaali/01.webp",
+            "w": 1600,
+            "h": 1195
+          }
+        ]
+      },
+      {
+        "material": "brass-jali",
+        "label": "Brass Jali",
+        "icon": "brass-jaali",
+        "images": [
+          {
+            "src": "/gallery/doors/brass-emboss/00.webp",
+            "w": 1195,
+            "h": 1600
+          }
+        ]
+      },
+      {
+        "material": "diamond",
+        "label": "Diamond",
+        "icon": "diamond",
+        "images": [
+          {
+            "src": "/gallery/doors/diamond-door/01.webp",
             "w": 893,
             "h": 1600
           }
         ]
       }
     ],
-    "count": 27
+    "count": 27,
+    "additionalImages": [
+      {
+        "src": "/gallery/doors/brochure/p17-05.webp",
+        "w": 1600,
+        "h": 872
+      },
+      {
+        "src": "/gallery/doors/carved-temple-door/00.webp",
+        "w": 1024,
+        "h": 1024
+      }
+    ]
   },
   "kalash": {
     "groups": [
@@ -1398,11 +1425,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1600
           },
           {
-            "src": "/gallery/dhwajadand/all/05.webp",
-            "w": 1600,
-            "h": 1600
-          },
-          {
             "src": "/gallery/dhwajadand/all/06.webp",
             "w": 1600,
             "h": 1600
@@ -1418,19 +1440,34 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1600
           },
           {
-            "src": "/gallery/dhwajadand/all/09.webp",
+            "src": "/gallery/dhwajadand/all/10.webp",
             "w": 1600,
             "h": 1600
           },
           {
-            "src": "/gallery/dhwajadand/all/10.webp",
+            "src": "/gallery/kalash/brochure/p15-01.webp",
             "w": 1600,
-            "h": 1600
+            "h": 1195
+          },
+          {
+            "src": "/gallery/kalash/brochure/p15-02.webp",
+            "w": 1600,
+            "h": 1195
+          },
+          {
+            "src": "/gallery/kalash/brochure/p15-03.webp",
+            "w": 1600,
+            "h": 1195
+          },
+          {
+            "src": "/gallery/kalash/brochure/p16-02.webp",
+            "w": 1600,
+            "h": 1195
           }
         ]
       }
     ],
-    "count": 9
+    "count": 11
   },
   "kalpavruksh-naan": {
     "groups": [
@@ -1467,9 +1504,9 @@ export const GALLERIES: Record<string, ProductGallery> = {
         "icon": null,
         "images": [
           {
-            "src": "/gallery/kumbh-kalash/all/00.webp",
+            "src": "/gallery/kumbh-kalash/all/03.webp",
             "w": 1600,
-            "h": 1195
+            "h": 1600
           },
           {
             "src": "/gallery/kumbh-kalash/all/01.webp",
@@ -1480,21 +1517,11 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "src": "/gallery/kumbh-kalash/all/02.webp",
             "w": 1600,
             "h": 1195
-          },
-          {
-            "src": "/gallery/kumbh-kalash/all/03.webp",
-            "w": 1600,
-            "h": 1600
-          },
-          {
-            "src": "/gallery/kumbh-kalash/all/04.webp",
-            "w": 1600,
-            "h": 1195
           }
         ]
       }
     ],
-    "count": 5
+    "count": 3
   },
   "mandir": {
     "groups": [
@@ -1509,9 +1536,9 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1448
           },
           {
-            "src": "/gallery/mandir/all/01.webp",
-            "w": 1334,
-            "h": 1179
+            "src": "/gallery/mandir/all/06.webp",
+            "w": 1448,
+            "h": 1086
           },
           {
             "src": "/gallery/mandir/all/02.webp",
@@ -1532,21 +1559,11 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "src": "/gallery/mandir/all/05.webp",
             "w": 1448,
             "h": 1086
-          },
-          {
-            "src": "/gallery/mandir/all/06.webp",
-            "w": 1448,
-            "h": 1086
-          },
-          {
-            "src": "/gallery/mandir/all/07.webp",
-            "w": 1086,
-            "h": 1448
           }
         ]
       }
     ],
-    "count": 8
+    "count": 6
   },
   "manekstambh-toran": {
     "groups": [
@@ -1556,57 +1573,7 @@ export const GALLERIES: Record<string, ProductGallery> = {
         "icon": null,
         "images": [
           {
-            "src": "/gallery/manekstambh-toran/all/00.webp",
-            "w": 1082,
-            "h": 1453
-          },
-          {
-            "src": "/gallery/manekstambh-toran/all/01.webp",
-            "w": 1122,
-            "h": 1402
-          },
-          {
-            "src": "/gallery/manekstambh-toran/all/02.webp",
-            "w": 1122,
-            "h": 1402
-          },
-          {
-            "src": "/gallery/manekstambh-toran/all/03.webp",
-            "w": 1114,
-            "h": 1411
-          },
-          {
-            "src": "/gallery/manekstambh-toran/all/04.webp",
-            "w": 900,
-            "h": 1600
-          },
-          {
-            "src": "/gallery/manekstambh-toran/all/05.webp",
-            "w": 1114,
-            "h": 1412
-          },
-          {
-            "src": "/gallery/manekstambh-toran/all/06.webp",
-            "w": 1086,
-            "h": 1449
-          },
-          {
-            "src": "/gallery/manekstambh-toran/all/07.webp",
-            "w": 893,
-            "h": 1600
-          },
-          {
             "src": "/gallery/manekstambh-toran/all/08.webp",
-            "w": 893,
-            "h": 1600
-          },
-          {
-            "src": "/gallery/manekstambh-toran/all/09.webp",
-            "w": 893,
-            "h": 1600
-          },
-          {
-            "src": "/gallery/manekstambh-toran/all/10.webp",
             "w": 893,
             "h": 1600
           },
@@ -1616,7 +1583,7 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1600
           },
           {
-            "src": "/gallery/manekstambh-toran/all/12.webp",
+            "src": "/gallery/manekstambh-toran/all/07.webp",
             "w": 893,
             "h": 1600
           },
@@ -1626,7 +1593,22 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1600
           },
           {
+            "src": "/gallery/manekstambh-toran/all/12.webp",
+            "w": 893,
+            "h": 1600
+          },
+          {
+            "src": "/gallery/manekstambh-toran/all/10.webp",
+            "w": 893,
+            "h": 1600
+          },
+          {
             "src": "/gallery/manekstambh-toran/all/14.webp",
+            "w": 893,
+            "h": 1600
+          },
+          {
+            "src": "/gallery/manekstambh-toran/all/09.webp",
             "w": 893,
             "h": 1600
           },
@@ -1643,7 +1625,7 @@ export const GALLERIES: Record<string, ProductGallery> = {
         ]
       }
     ],
-    "count": 17
+    "count": 10
   },
   "navkar-pat": {
     "groups": [
@@ -1656,16 +1638,11 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "src": "/gallery/navkar-pat/all/00.webp",
             "w": 1084,
             "h": 1451
-          },
-          {
-            "src": "/gallery/navkar-pat/all/01.webp",
-            "w": 1600,
-            "h": 847
           }
         ]
       }
     ],
-    "count": 2
+    "count": 1
   },
   "pakshal-kalash": {
     "groups": [
@@ -1674,16 +1651,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
         "label": "All",
         "icon": null,
         "images": [
-          {
-            "src": "/products/kalash.webp",
-            "w": 1200,
-            "h": 1200
-          },
-          {
-            "src": "/gallery/kalash/all/00.webp",
-            "w": 1600,
-            "h": 1600
-          },
           {
             "src": "/gallery/kalash/all/01.webp",
             "w": 1600,
@@ -1700,17 +1667,7 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1600
           },
           {
-            "src": "/gallery/kalash/all/04.webp",
-            "w": 1600,
-            "h": 1600
-          },
-          {
-            "src": "/gallery/kalash/all/05.webp",
-            "w": 1600,
-            "h": 1600
-          },
-          {
-            "src": "/gallery/kalash/all/06.webp",
+            "src": "/gallery/pakshal-kalash/all/01.webp",
             "w": 1600,
             "h": 1600
           },
@@ -1725,11 +1682,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1600
           },
           {
-            "src": "/gallery/pakshal-kalash/all/01.webp",
-            "w": 1600,
-            "h": 1600
-          },
-          {
             "src": "/gallery/pakshal-kalash/all/02.webp",
             "w": 1600,
             "h": 1600
@@ -1738,16 +1690,11 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "src": "/gallery/pakshal-kalash/all/03.webp",
             "w": 1600,
             "h": 1600
-          },
-          {
-            "src": "/gallery/pakshal-kalash/all/04.webp",
-            "w": 1600,
-            "h": 1600
           }
         ]
       }
     ],
-    "count": 14
+    "count": 8
   },
   "palkhi": {
     "groups": [
@@ -1853,7 +1800,7 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1195
           },
           {
-            "src": "/gallery/puja-table/all/01.webp",
+            "src": "/gallery/puja-table/all/04.webp",
             "w": 1600,
             "h": 1195
           },
@@ -1864,11 +1811,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
           },
           {
             "src": "/gallery/puja-table/all/03.webp",
-            "w": 1600,
-            "h": 1195
-          },
-          {
-            "src": "/gallery/puja-table/all/04.webp",
             "w": 1600,
             "h": 1195
           },
@@ -1885,7 +1827,7 @@ export const GALLERIES: Record<string, ProductGallery> = {
         ]
       }
     ],
-    "count": 7
+    "count": 6
   },
   "rath": {
     "groups": [
@@ -1905,19 +1847,14 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1600
           },
           {
-            "src": "/gallery/rath/all/02.webp",
-            "w": 900,
-            "h": 1600
-          },
-          {
-            "src": "/gallery/rath/all/03.webp",
-            "w": 900,
-            "h": 1600
+            "src": "/gallery/rath/brochure/p81-01.webp",
+            "w": 1600,
+            "h": 1262
           }
         ]
       }
     ],
-    "count": 4
+    "count": 3
   },
   "samovasaran-trigadu": {
     "groups": [
@@ -2000,11 +1937,31 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "src": "/gallery/samovasaran-trigadu/all/14.webp",
             "w": 893,
             "h": 1600
+          },
+          {
+            "src": "/gallery/samovasaran-trigadu/brochure/p31-03.webp",
+            "w": 1521,
+            "h": 1600
+          },
+          {
+            "src": "/gallery/samovasaran-trigadu/brochure/p33-02.webp",
+            "w": 1343,
+            "h": 1600
+          },
+          {
+            "src": "/gallery/samovasaran-trigadu/brochure/p33-08.webp",
+            "w": 1343,
+            "h": 1600
+          },
+          {
+            "src": "/gallery/samovasaran-trigadu/brochure/p54-00.webp",
+            "w": 1600,
+            "h": 1195
           }
         ]
       }
     ],
-    "count": 15
+    "count": 19
   },
   "shatrunjay-pat": {
     "groups": [
@@ -2056,7 +2013,7 @@ export const GALLERIES: Record<string, ProductGallery> = {
         "icon": null,
         "images": [
           {
-            "src": "/gallery/silver-aarti-mangal-divo/all/00.webp",
+            "src": "/gallery/silver-aarti-mangal-divo/all/02.webp",
             "w": 893,
             "h": 1600
           },
@@ -2066,22 +2023,7 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1600
           },
           {
-            "src": "/gallery/silver-aarti-mangal-divo/all/02.webp",
-            "w": 893,
-            "h": 1600
-          },
-          {
             "src": "/gallery/silver-aarti-mangal-divo/all/03.webp",
-            "w": 893,
-            "h": 1600
-          },
-          {
-            "src": "/gallery/silver-aarti-mangal-divo/all/04.webp",
-            "w": 893,
-            "h": 1600
-          },
-          {
-            "src": "/gallery/silver-aarti-mangal-divo/all/05.webp",
             "w": 893,
             "h": 1600
           },
@@ -2103,7 +2045,7 @@ export const GALLERIES: Record<string, ProductGallery> = {
         ]
       }
     ],
-    "count": 9
+    "count": 6
   },
   "silver-chaamar": {
     "groups": [
@@ -2152,11 +2094,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
         "icon": null,
         "images": [
           {
-            "src": "/gallery/silver-frames/all/00.webp",
-            "w": 1600,
-            "h": 1195
-          },
-          {
             "src": "/gallery/silver-frames/all/01.webp",
             "w": 1600,
             "h": 1085
@@ -2164,7 +2101,7 @@ export const GALLERIES: Record<string, ProductGallery> = {
         ]
       }
     ],
-    "count": 2
+    "count": 1
   },
   "silver-kothi": {
     "groups": [
@@ -2192,11 +2129,16 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "src": "/gallery/silver-kothi/all/03.webp",
             "w": 893,
             "h": 1600
+          },
+          {
+            "src": "/gallery/silver-kothi/brochure/p97-00.webp",
+            "w": 1600,
+            "h": 1297
           }
         ]
       }
     ],
-    "count": 4
+    "count": 5
   },
   "silver-pankho": {
     "groups": [
@@ -2258,11 +2200,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "src": "/gallery/table/wooden/00.webp",
             "w": 1600,
             "h": 1195
-          },
-          {
-            "src": "/gallery/table/wooden/01.webp",
-            "w": 1600,
-            "h": 1195
           }
         ]
       },
@@ -2291,7 +2228,19 @@ export const GALLERIES: Record<string, ProductGallery> = {
         ]
       }
     ],
-    "count": 4
+    "count": 5,
+    "additionalImages": [
+      {
+        "src": "/gallery/table/brochure/p67-01.webp",
+        "w": 1600,
+        "h": 1141
+      },
+      {
+        "src": "/gallery/table/brochure/p67-03.webp",
+        "w": 1600,
+        "h": 1214
+      }
+    ]
   },
   "toran": {
     "groups": [
@@ -2331,19 +2280,24 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1200
           },
           {
-            "src": "/gallery/toran/all/06.webp",
+            "src": "/gallery/toran/all/07.webp",
             "w": 1600,
             "h": 1600
           },
           {
-            "src": "/gallery/toran/all/07.webp",
+            "src": "/gallery/toran/brochure/p75-02.webp",
+            "w": 1600,
+            "h": 1600
+          },
+          {
+            "src": "/gallery/toran/brochure/p76-01.webp",
             "w": 1600,
             "h": 1600
           }
         ]
       }
     ],
-    "count": 8
+    "count": 9
   },
   "vyaakhyan-kamal": {
     "groups": [
@@ -2368,11 +2322,6 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1600
           },
           {
-            "src": "/gallery/vyaakhyan-kamal/all/03.webp",
-            "w": 893,
-            "h": 1600
-          },
-          {
             "src": "/gallery/vyaakhyan-kamal/all/04.webp",
             "w": 893,
             "h": 1600
@@ -2380,7 +2329,7 @@ export const GALLERIES: Record<string, ProductGallery> = {
         ]
       }
     ],
-    "count": 5
+    "count": 4
   },
   "vyaakhyan-paat": {
     "groups": [
@@ -2410,9 +2359,9 @@ export const GALLERIES: Record<string, ProductGallery> = {
             "h": 1600
           },
           {
-            "src": "/gallery/vyaakhyan-paat/all/04.webp",
-            "w": 893,
-            "h": 1600
+            "src": "/gallery/vyaakhyan-paat/brochure/p73-00.webp",
+            "w": 1600,
+            "h": 1195
           },
           {
             "src": "/gallery/vyaakhyan-paat/all/05.webp",
@@ -2450,6 +2399,28 @@ export const GALLERIES: Record<string, ProductGallery> = {
         "images": [
           {
             "src": "/gallery/wooden-ceiling/all/00.webp",
+            "w": 1600,
+            "h": 1195
+          },
+          {
+            "src": "/gallery/wooden-ceiling/brochure/p23-04.webp",
+            "w": 1600,
+            "h": 1195
+          }
+        ]
+      }
+    ],
+    "count": 2
+  },
+  "brass-murti": {
+    "groups": [
+      {
+        "material": "all",
+        "label": "All",
+        "icon": null,
+        "images": [
+          {
+            "src": "/gallery/brass-murti/brochure/p85-00.webp",
             "w": 1600,
             "h": 1195
           }

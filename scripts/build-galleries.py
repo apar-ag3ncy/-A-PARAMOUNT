@@ -215,7 +215,7 @@ def main():
         "  material: string;\n  label: string;\n"
         "  icon: string | null; // /icons/materials/<key>.webp\n"
         "  images: GalleryImage[];\n}\n"
-        "export interface ProductGallery {\n  groups: GalleryGroup[];\n  count: number;\n}\n\n"
+        "export interface ProductGallery {\n  groups: GalleryGroup[];\n  additionalImages?: GalleryImage[];\n  count: number;\n}\n\n"
         f"export const MATERIAL_ICONS: Record<string, string> = {json.dumps(icon_out, indent=2)};\n\n"
         "/** Every catalogue finish label -> its coin icon key (null = no coin).\n"
         "  * Resolved HERE by match_icon() so the client never re-implements it. */\n"

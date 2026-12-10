@@ -90,8 +90,7 @@ export default function Lightbox({
         className="flex items-center justify-between px-5 py-4 sm:px-8"
         onClick={(e) => e.stopPropagation()}
       >
-        <span className="pm-label font-display text-cream/70">
-          {caption ? `${caption} · ` : ""}
+        <span aria-live="polite" aria-atomic="true" className="pm-label font-display text-cream/70">
           {index + 1} / {images.length}
         </span>
         <button
@@ -138,7 +137,7 @@ export default function Lightbox({
             fill
             sizes="100vw"
             className="object-contain"
-            priority
+            loading="eager"
             draggable={false}
           />
         </div>

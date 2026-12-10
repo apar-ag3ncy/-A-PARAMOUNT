@@ -15,11 +15,12 @@ export default function LoadingScreen() {
   const pathname = usePathname();
 
   useIsomorphicLayoutEffect(() => {
+    // Product pages should be browsable from the first scroll.
     // The home page hands the first impression to the DoorScroll section
     // (which sets "pm-loaded" at its doors-open handoff). The render gate
     // below already hides the overlay on "/"; latch `done` so a later client-
     // side navigation away from "/" can't surface a stale overlay.
-    if (pathname === "/") {
+    if (pathname === "/" || pathname.startsWith("/products/")) {
       setDone(true);
       return;
     }
@@ -49,12 +50,12 @@ export default function LoadingScreen() {
       clearTimeout(failsafe);
       tl.kill();
     };
-  }, []);
+  }, [pathname]);
 
   // Route-only gate, evaluated identically on server and client (no storage
   // reads): "/" never paints the mantra overlay — not even in the SSR HTML —
   // because the DoorScroll section owns the home page's first impression.
-  if (done || pathname === "/") return null;
+  if (done || pathname === "/" || pathname.startsWith("/products/")) return null;
 
   return (
     <div

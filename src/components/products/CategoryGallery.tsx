@@ -19,9 +19,9 @@ import { cn } from "@/lib/utils";
  * The client's `icon-buttons` PNGs are the MATERIAL selector — big circular coin
  * buttons shown on EVERY product that comes in more than one finish, and CENTRED
  * on the page. Tapping one filters the grid; tapping a photo opens the Lightbox.
- * The pieces sit THREE to a row (a partial last row centres), and both the coins
- * and the tiles fade+rise into view on scroll (GSAP), re-staggering when the
- * finish is switched — a quiet, professional reveal.
+ * The pieces sit THREE to a row in equal frames (a partial last row centres).
+ * Photos fill their frames from the top and are visible as soon as they load,
+ * including when switching finishes. The Lightbox retains the full photo.
  */
 
 interface Finish {
@@ -44,7 +44,7 @@ export default function CategoryGallery({
   /** Render for the dark editorial product page (light coin labels, gold hairlines). */
   dark?: boolean;
 }) {
-  const groups = gallery.groups;
+  const { groups, additionalImages } = gallery;
 
   // Build the finish coins. Real photo groups win (they filter); otherwise fall
   // back to the catalogue finishes over the product's single photo set.
@@ -87,18 +87,26 @@ export default function CategoryGallery({
       ? finishes[Math.min(active, finishes.length - 1)]
       : undefined;
 
-  // Showing everything means every finish's images at once. They MUST be deduped
-  // by src: when a piece has no per-material folders, `finishes` is built by
-  // mapping each variant name onto the SAME base image set, so a naive flatten
-  // would repeat the identical photographs once per variant.
+  // Unmatched photos belong in All, after the grouped photos. Finish coins
+  // always use their own group's list, independent of this deduplication.
   const allImages = useMemo(() => {
-    const seen = new Set<string>();
-    const out: (typeof groups)[number]["images"] = [];
-    for (const f of finishes.length ? finishes : groups.map((g) => ({ images: g.images })))
-      for (const im of f.images)
-        if (!seen.has(im.src)) { seen.add(im.src); out.push(im); }
-    return out;
-  }, [finishes, groups]);
+    const unique = new Map<string, GalleryImage>();
+    const grouped = groups.flatMap((group) => group.images);
+    for (const img of grouped.concat(additionalImages ?? [])) {
+      if (!unique.has(img.src)) unique.set(img.src, img);
+    }
+    return Array.from(unique.values());
+  }, [groups, additionalImages]);
+
+  // One proportion for the whole gallery gives every row a shared baseline.
+  // The median follows the actual photography (portrait doors, landscape
+  // bhandars) without letting one unusually tall/wide shot stretch a row.
+  // Use the full set so filtering a finish cannot change the frame geometry.
+  const frameAspectRatio = useMemo(() => {
+    const ratios = allImages.map((img) => img.w / img.h).sort((a, b) => a - b);
+    return ratios[Math.floor(ratios.length / 2)] ?? 1;
+  }, [allImages]);
+  const isSingleImage = allImages.length === 1;
 
   const images = activeFinish?.images ?? allImages;
   const caption = useMemo(
@@ -108,8 +116,6 @@ export default function CategoryGallery({
 
   // ---- reveals (GSAP) ----
   const coinsRef = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-  const firstTiles = useRef(true);
 
   // Coins rise in on mount — they sit near the top of the page (usually in view
   // on load), so they must NOT be gated behind a scroll trigger that might not
@@ -130,35 +136,6 @@ export default function CategoryGallery({
     }, el);
     return () => ctx.revert();
   }, [hasSelector]);
-
-  // Tiles stagger-rise: waiting for scroll on first view, then immediately each
-  // time the finish is switched (the images remount, so they fade in cleanly).
-  useIsomorphicLayoutEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const tiles = grid.querySelectorAll<HTMLElement>(".pm-gtile");
-    if (!tiles.length) return;
-    const scrollFirst = firstTiles.current;
-    firstTiles.current = false;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        tiles,
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.62,
-          ease: "power2.out",
-          stagger: 0.06,
-          scrollTrigger: scrollFirst
-            ? { trigger: grid, start: "top 84%", once: true }
-            : undefined,
-        },
-      );
-    }, grid);
-    return () => ctx.revert();
-  }, [active, images.length]);
 
   return (
     <div>
@@ -273,26 +250,22 @@ export default function CategoryGallery({
         </p>
       )}
 
-      {/* Aligned grid — THREE to a row (from the small-tablet breakpoint up),
-          centred so a partial last row sits in the middle. Each frame ADOPTS its
-          photo's own aspect ratio, so the shot FILLS the frame edge-to-edge with
-          NO crop and NO letterbox (a product's photos usually share one ratio,
-          so the row stays even). Two to a row on phones. */}
-      <div ref={gridRef} className="flex flex-wrap justify-center gap-4 sm:gap-6">
+      {/* Equal frames and gutters keep rows aligned even with mixed source
+          dimensions. Cover fills the frame; top anchoring crops vertical excess
+          from the bottom while preserving the product's upper details.
+          Two columns on phones, three from small tablets; final rows centre. */}
+      <div className="flex flex-wrap items-start justify-center gap-4 sm:gap-6">
         {images.map((img, i) => (
           <button
             key={img.src}
             onClick={() => setOpen(i)}
             aria-label={`View ${caption} photo ${i + 1}`}
-            style={{ aspectRatio: `${img.w} / ${img.h}` }}
+            style={{ aspectRatio: frameAspectRatio }}
             className={cn(
-              "pm-gtile group relative overflow-hidden rounded-[1rem] bg-cream-deep transition-colors duration-300",
-              // A LONE photo runs the full width as the piece's hero, rather than
-              // sitting as an orphan third of an empty row. Five pieces have
-              // exactly one shot (wooden-ceiling, palkhi, silver-pankho,
-              // brass-tijori, wooden-carved-murti) and on each of them that third
-              // read as a thumbnail of a missing set.
-              images.length === 1
+              "relative overflow-hidden rounded-[1rem] bg-cream-deep transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive",
+              // A genuinely single-photo gallery retains its full-width hero.
+              // A filter returning one photo keeps the regular centred frame.
+              isSingleImage
                 ? "w-full"
                 : "w-[calc((100%-1rem)/2)] sm:w-[calc((100%-3rem)/3)]",
               dark
@@ -304,13 +277,15 @@ export default function CategoryGallery({
               src={img.src}
               fill
               alt={`${caption} photo ${i + 1}`}
-              priority={images.length === 1}
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : undefined}
+              quality={isSingleImage ? 75 : 68}
               sizes={
-                images.length === 1
-                  ? "(max-width: 1024px) 100vw, 64rem"
-                  : "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                isSingleImage
+                  ? "min(61rem, calc(100vw - 3rem))"
+                  : "(min-width: 64rem) 19.34rem, (min-width: 40rem) calc((100vw - 6rem) / 3), calc((100vw - 4rem) / 2)"
               }
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className="object-cover object-top"
             />
           </button>
         ))}

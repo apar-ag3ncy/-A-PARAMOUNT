@@ -100,7 +100,7 @@ def main():
         if existing:
             have = {x["material"] for x in existing["groups"]}
             existing["groups"] += [g for g in groups if g["material"] not in have]
-            existing["count"] = sum(len(g["images"]) for g in existing["groups"])
+            existing["count"] = sum(len(g["images"]) for g in existing["groups"]) + len(existing.get("additionalImages", []))
             print(f"  + {slug:34s} merged -> {existing['count']} imgs, "
                   f"{len(existing['groups'])} group(s)")
         else:
@@ -123,7 +123,7 @@ def main():
         "  material: string;\n  label: string;\n"
         "  icon: string | null; // /icons/materials/<key>.webp\n"
         "  images: GalleryImage[];\n}\n"
-        "export interface ProductGallery {\n  groups: GalleryGroup[];\n  count: number;\n}\n\n"
+        "export interface ProductGallery {\n  groups: GalleryGroup[];\n  additionalImages?: GalleryImage[];\n  count: number;\n}\n\n"
         f"export const MATERIAL_ICONS: Record<string, string> = {json.dumps(icons, indent=2)};\n\n"
         "/** Every catalogue finish label -> its coin icon key (null = no coin).\n"
         "  * Resolved by match_icon() in build-galleries.py so the client never\n"

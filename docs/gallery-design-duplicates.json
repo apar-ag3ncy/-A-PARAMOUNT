@@ -1,0 +1,426 @@
+{
+  "reviewedOn": "2026-11-05",
+  "scope": "All 382 active photos in 47 collection galleries",
+  "criteria": "Compare the main object, not the backdrop. Keep different finishes, carvings, assemblies, and useful functional views. Remove repeats of the same design in alternate scenes. Original image files remain available.",
+  "before": 382,
+  "after": 334,
+  "removed": 48,
+  "decisions": [
+    {
+      "product": "108-diva-aarti",
+      "design": "Square tiered 108-lamp stand",
+      "keep": "/gallery/108-diva-aarti/all/01.webp",
+      "remove": [
+        "/gallery/108-diva-aarti/brochure/p95-00.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "14-swapna-and-parna",
+      "design": "Diamond sailing-boat Swapna",
+      "keep": "/gallery/14-swapna-and-parna/diamond/01.webp",
+      "remove": [
+        "/gallery/14-swapna-and-parna/diamond/07.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "14-swapna-and-parna",
+      "design": "Minakari flame-shaped Swapna",
+      "keep": "/gallery/14-swapna-and-parna/minakari/08.webp",
+      "remove": [
+        "/gallery/14-swapna-and-parna/minakari/14.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "14-swapna-and-parna",
+      "design": "Minakari peacock pavilion Swapna",
+      "keep": "/gallery/14-swapna-and-parna/minakari/12.webp",
+      "remove": [
+        "/gallery/14-swapna-and-parna/minakari/13.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "aluminium-platform-railing-and-ladder",
+      "design": "Stairway and railing around the temple spire",
+      "keep": "/gallery/aluminium-platform-railing-and-ladder/all/08.webp",
+      "remove": [
+        "/gallery/aluminium-platform-railing-and-ladder/all/07.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "ashtamangal",
+      "design": "Ashtamangal kalash medallion",
+      "keep": "/gallery/ashtamangal/all/06.webp",
+      "remove": [
+        "/gallery/ashtamangal/all/08.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "ashtaprakari-puja-bajot",
+      "design": "Silver lotus-backed puja bajot",
+      "keep": "/gallery/ashtaprakari-puja-bajot/all/03.webp",
+      "remove": [
+        "/gallery/ashtaprakari-puja-bajot/brochure/p69-00.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "bhandar",
+      "design": "Two-tone Bhandar with three deity panels",
+      "keep": "/gallery/bhandar/patra/14.webp",
+      "remove": [
+        "/gallery/bhandar/patra/07.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "brass-bracket-and-chain",
+      "design": "Brass bell with grape-and-leaf bracket",
+      "keep": "/gallery/brass-bracket-and-chain/all/01.webp",
+      "remove": [
+        "/gallery/brass-bracket-and-chain/all/02.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "brass-grill-jali",
+      "design": "Square-grid brass window grill",
+      "keep": "/gallery/brass-grill-jali/all/00.webp",
+      "remove": [
+        "/gallery/brass-grill-jali/all/09.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "deri-window-and-door",
+      "design": "Silver-and-gold arched Deri panel with elephants",
+      "keep": "/gallery/deri-window-and-door/all/01.webp",
+      "remove": [
+        "/gallery/deri-window-and-door/all/00.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "divistand",
+      "design": "Pair of carved wooden Divistands",
+      "keep": "/gallery/divistand/all/01.webp",
+      "remove": [
+        "/gallery/divistand/brochure/p36-03.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "door-step",
+      "design": "Scalloped wooden doorstep with repeating lattice carving",
+      "keep": "/gallery/door-step/all/01.webp",
+      "remove": [
+        "/gallery/door-step/all/03.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "doors",
+      "design": "Silver door with oval grille and elephant reliefs",
+      "keep": "/gallery/doors/silver-door/02.webp",
+      "remove": [
+        "/gallery/doors/patra-doors/07.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "kalash",
+      "design": "Smooth ringed Shikhar Kalash, marble and satin settings",
+      "keep": "/gallery/dhwajadand/all/03.webp",
+      "remove": [
+        "/gallery/dhwajadand/all/09.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "kalash",
+      "design": "Three-lobed ribbed Shikhar Kalash",
+      "keep": "/gallery/dhwajadand/all/04.webp",
+      "remove": [
+        "/gallery/dhwajadand/all/05.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "kumbh-kalash",
+      "design": "Kumbh Kalash with hanging chains and upright leaves",
+      "keep": "/gallery/kumbh-kalash/all/03.webp",
+      "remove": [
+        "/gallery/kumbh-kalash/all/00.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "kumbh-kalash",
+      "design": "Kumbh Kalash with embossed scrolls and spread leaves",
+      "keep": "/gallery/kumbh-kalash/all/01.webp",
+      "remove": [
+        "/gallery/kumbh-kalash/all/04.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "mandir",
+      "design": "White carved wall Mandir with three upper panels",
+      "keep": "/gallery/mandir/all/06.webp",
+      "remove": [
+        "/gallery/mandir/all/01.webp",
+        "/gallery/mandir/brochure/p51-01.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "mandir",
+      "design": "Gold single-dome Mandir",
+      "keep": "/gallery/mandir/all/03.webp",
+      "remove": [
+        "/gallery/mandir/brochure/p52-03.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "mandir",
+      "design": "Carved wooden Mandir with three roof sections",
+      "keep": "/gallery/mandir/all/02.webp",
+      "remove": [
+        "/gallery/mandir/brochure/p53-00.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "manekstambh-toran",
+      "design": "Painted Manekstambh with striped shaft and purple canopy",
+      "keep": "/gallery/manekstambh-toran/all/08.webp",
+      "remove": [
+        "/gallery/manekstambh-toran/all/00.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "manekstambh-toran",
+      "design": "Gold Manekstambh with square decorated shaft",
+      "keep": "/gallery/manekstambh-toran/all/11.webp",
+      "remove": [
+        "/gallery/manekstambh-toran/all/01.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "manekstambh-toran",
+      "design": "Two-tone Manekstambh with twisted stem and pointed canopy",
+      "keep": "/gallery/manekstambh-toran/all/07.webp",
+      "remove": [
+        "/gallery/manekstambh-toran/all/02.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "manekstambh-toran",
+      "design": "Silver Manekstambh with fluted base and round canopy",
+      "keep": "/gallery/manekstambh-toran/all/13.webp",
+      "remove": [
+        "/gallery/manekstambh-toran/all/03.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "manekstambh-toran",
+      "design": "Silver Manekstambh with square shaft and pointed canopy",
+      "keep": "/gallery/manekstambh-toran/all/12.webp",
+      "remove": [
+        "/gallery/manekstambh-toran/all/04.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "manekstambh-toran",
+      "design": "Red-and-yellow Manekstambh with matching side plaque",
+      "keep": "/gallery/manekstambh-toran/all/10.webp",
+      "remove": [
+        "/gallery/manekstambh-toran/all/05.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "manekstambh-toran",
+      "design": "Silver Manekstambh relief plaque",
+      "keep": "/gallery/manekstambh-toran/all/14.webp",
+      "remove": [
+        "/gallery/manekstambh-toran/all/06.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "manekstambh-toran",
+      "design": "Painted Manekstambh with birds and ornate green canopy",
+      "keep": "/gallery/manekstambh-toran/all/09.webp",
+      "remove": [
+        "/gallery/manekstambh-toran/brochure/p79-00.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "navkar-pat",
+      "design": "Framed Navkar Pat",
+      "keep": "/gallery/navkar-pat/all/00.webp",
+      "remove": [
+        "/gallery/navkar-pat/all/01.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "pakshal-kalash",
+      "design": "Peacock-spout silver Pakshal vessel",
+      "keep": "/gallery/kalash/all/07.webp",
+      "remove": [
+        "/gallery/pakshal-kalash/all/04.webp",
+        "/gallery/pakshal-kalash/brochure/p90-00.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "pakshal-kalash",
+      "design": "Silver Pakshal jug with tall curved spout",
+      "keep": "/gallery/pakshal-kalash/all/01.webp",
+      "remove": [
+        "/gallery/kalash/all/06.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "puja-table",
+      "design": "Pair of nesting wooden puja tables with gold inlay",
+      "keep": "/gallery/puja-table/all/04.webp",
+      "remove": [
+        "/gallery/puja-table/all/01.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "rath",
+      "design": "Silver horse-drawn Rath",
+      "keep": "/gallery/rath/brochure/p81-01.webp",
+      "remove": [
+        "/gallery/rath/all/03.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "silver-aarti-mangal-divo",
+      "design": "Single-lamp Mangal Divo with figurine and curved handle",
+      "keep": "/gallery/silver-aarti-mangal-divo/all/02.webp",
+      "remove": [
+        "/gallery/silver-aarti-mangal-divo/all/00.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "silver-aarti-mangal-divo",
+      "design": "Matching single- and five-lamp Aarti set",
+      "keep": "/gallery/silver-aarti-mangal-divo/all/06.webp",
+      "remove": [
+        "/gallery/silver-aarti-mangal-divo/all/05.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "silver-kothi",
+      "design": "Silver Kothi cylinder with gold medallions",
+      "keep": "/gallery/silver-kothi/all/00.webp",
+      "remove": [
+        "/gallery/silver-kothi/brochure/p98-04.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "silver-kothi",
+      "design": "Silver Kothi cylinder with all-silver relief",
+      "keep": "/gallery/silver-kothi/all/01.webp",
+      "remove": [
+        "/gallery/silver-kothi/brochure/p98-06.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "silver-kothi",
+      "design": "Round two-tone Kothi with short neck",
+      "keep": "/gallery/silver-kothi/all/02.webp",
+      "remove": [
+        "/gallery/silver-kothi/brochure/p98-03.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "silver-kothi",
+      "design": "Wide-neck two-tone Kothi with circular medallions",
+      "keep": "/gallery/silver-kothi/all/03.webp",
+      "remove": [
+        "/gallery/silver-kothi/brochure/p98-05.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "sinhasan",
+      "design": "Scalloped gold-and-silver Sinhasan",
+      "keep": "/gallery/sinhasan/all/01.webp",
+      "remove": [
+        "/gallery/sinhasan/brochure/p71-00.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "table",
+      "design": "Carved wooden table with glass top",
+      "keep": "/gallery/table/wooden/00.webp",
+      "remove": [
+        "/gallery/table/wooden/01.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "toran",
+      "design": "Toran with pointed pendant panels",
+      "keep": "/gallery/toran/all/00.webp",
+      "remove": [
+        "/gallery/toran/all/06.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "toran",
+      "design": "Toran with open scalloped Ashtamangal motifs",
+      "keep": "/gallery/toran/all/02.webp",
+      "remove": [
+        "/gallery/toran/brochure/p77-02.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "vyaakhyan-kamal",
+      "design": "Part-open Vyaakhyan Kamal with pull-cord mechanism",
+      "keep": "/gallery/vyaakhyan-kamal/all/02.webp",
+      "remove": [
+        "/gallery/vyaakhyan-kamal/all/03.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    },
+    {
+      "product": "wooden-carved-murti",
+      "design": "Wooden Saraswati Murti",
+      "keep": "/gallery/wooden-carved-murti/all/00.webp",
+      "remove": [
+        "/gallery/wooden-carved-murti/brochure/p39-02.webp"
+      ],
+      "reason": "Same main product design; alternate background, staging, crop, or redundant view."
+    }
+  ]
+}

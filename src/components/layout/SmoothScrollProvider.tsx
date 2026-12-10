@@ -38,7 +38,7 @@ export default function SmoothScrollProvider({
 
     const lenis = new Lenis({
       // Short catch-up keeps trackpads responsive while softening wheel steps.
-      lerp: 0.14,
+      lerp: 0.21,
       wheelMultiplier: 1,
       smoothWheel: true,
       syncTouch: false, // phones keep native compositor scrolling

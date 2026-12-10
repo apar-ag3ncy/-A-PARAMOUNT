@@ -53,21 +53,6 @@ export default function CollectionsRail({ items }: { items: CollectionCard[] }) 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const cards = gsap.utils.toArray<HTMLElement>("[data-card]", root);
-        if (!cards.length) return;
-        // The reveal is a RISE + UNMASK, staggered left to right: each card wipes
-        // up from its own bottom edge rather than fading, so the photograph
-        // arrives like a curtain going up instead of a browser image loading.
-        gsap.set(cards, { yPercent: 8, opacity: 0, clipPath: "inset(100% 0% 0% 0%)" });
-        const st = gsap.to(cards, {
-          yPercent: 0,
-          opacity: 1,
-          clipPath: "inset(0% 0% 0% 0%)",
-          duration: 1.05,
-          ease: "power3.out",
-          stagger: 0.11,
-          scrollTrigger: { trigger: root, start: "top 82%", once: true },
-        });
         // SCROLL-LINKED PARALLAX inside each card. The frame is fixed but the
         // photograph drifts against it, so the rail keeps moving as the page
         // scrolls rather than snapping into place and going dead — the thing the
@@ -94,13 +79,10 @@ export default function CollectionsRail({ items }: { items: CollectionCard[] }) 
         );
 
         return () => {
-          st.scrollTrigger?.kill();
-          st.kill();
           pars.forEach((t) => {
             t.scrollTrigger?.kill();
             t.kill();
           });
-          gsap.set(cards, { clearProps: "all" });
           gsap.set(imgs, { clearProps: "all" });
         };
       });
@@ -118,7 +100,6 @@ export default function CollectionsRail({ items }: { items: CollectionCard[] }) 
       {items.map((c, i) => (
         <div
           key={c.slug}
-          data-card
           // basis-[78%] on touch = a card and a peek of the next, which is what
           // tells a thumb the row scrolls. lg: every card is equal until hovered.
           className="group/card relative shrink-0 basis-[78%] snap-center sm:basis-[46%] lg:shrink lg:basis-0 lg:grow lg:transition-[flex-grow] lg:duration-[650ms] lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:hover:grow-[1.85]"
@@ -146,7 +127,11 @@ export default function CollectionsRail({ items }: { items: CollectionCard[] }) 
                   src={c.hero}
                   alt=""
                   fill
-                  sizes="(min-width:1024px) 34vw, (min-width:640px) 46vw, 78vw"
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : undefined}
+                  quality={68}
+                  // Budget for the expanded desktop card. Lazy cards can use their live width.
+                  sizes={`${i === 0 ? "" : "auto, "}(min-width: 83rem) 29.5rem, (min-width: 64rem) 37vw, (min-width: 40rem) calc((100vw - 3rem) * 0.46), calc((100vw - 3rem) * 0.78)`}
                   className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.07]"
                 />
               </div>
